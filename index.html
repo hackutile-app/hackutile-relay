@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hackutile - Connexion</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#0b1220;color:#e8ecf4}
+  .card{background:#111a2e;border:1px solid #22304f;border-radius:16px;padding:32px 28px;max-width:420px;width:88%;text-align:center}
+  h1{font-size:20px;margin:0 0 10px}
+  p{font-size:15px;line-height:1.5;color:#aab4cc;margin:0 0 22px}
+  button{background:#3B5BFC;color:#fff;border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:600;cursor:pointer;width:100%}
+  button:active{opacity:.85}
+  #err{display:none;color:#ff8080;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Connexion Hackutile</h1>
+  <p>Clique sur le bouton pour ouvrir ta session. Si rien ne se passe, demande un nouveau lien.</p>
+  <button id="go" type="button">Ouvrir ma session</button>
+  <div id="err">Ce lien est incomplet ou a expire. Demande un nouveau lien.</div>
+</div>
+<script>
+(function(){
+  var raw = location.hash.slice(1);
+  var target = null;
+  try { target = decodeURIComponent(raw); } catch(e) { target = raw; }
+  var btn = document.getElementById('go');
+  var err = document.getElementById('err');
+  if (!target || target.indexOf('https://hackutile-replies.vercel.app/') !== 0) {
+    btn.disabled = true; btn.textContent = 'Lien invalide'; err.style.display = 'block';
+    return;
+  }
+  btn.addEventListener('click', function(){ window.location.replace(target); });
+})();
+</script>
+</body>
+</html>
